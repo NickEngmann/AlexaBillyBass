@@ -36,13 +36,12 @@ void setup() {
   myMotor->run(FORWARD);
   // turn on motor
   myMotor->run(RELEASE);
-  pinMode(SoundInPin, INPUT);
-  pinMode(LedPin, OUTPUT);
   myOtherMotor->setSpeed(0); //tail motor
   myOtherMotor->run(FORWARD);
   // turn on motor
   myOtherMotor->run(RELEASE);
   pinMode(SoundInPin, INPUT);
+  pinMode(LedPin, OUTPUT);
 }
 
 // the loop routine runs over and over again forever:
@@ -65,7 +64,7 @@ void loop() {
     myMotor->run(FORWARD);
     for (i = 140; i < 255; i++) {
       myMotor->setSpeed(i);
-
+      delay(10);  // Add delay to make speed ramp-up visible
     }
 
     //for (i=200; i!=0; i--) {
@@ -73,7 +72,7 @@ void loop() {
     //    delay(10);
     //  }
 
-    analogWrite(LedPin, sensorValue);
+    analogWrite(LedPin, LEDValue);  // Use LEDValue instead of sensorValue for correct LED brightness
     // and do that move in this delay time
 
     myMotor->run(RELEASE);
@@ -84,4 +83,3 @@ void loop() {
   analogWrite(LedPin, 0);
   // and this repeats all the time.
 }
-
